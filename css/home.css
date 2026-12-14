@@ -1,0 +1,895 @@
+/* banglavcweb.org homepage. Same world as the Classic launcher (DESIGN.md):
+   slate-navy night sky with a still film grain, slate stucco panels, mint
+   structure, neon cyan for the way in, square corners. */
+@font-face {
+  font-family: "Righteous";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/righteous-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Anek Bangla";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("../assets/anek-bangla-bengali-600.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+}
+@font-face {
+  font-family: "Anek Bangla";
+  font-style: normal;
+  font-weight: 600 700;
+  font-stretch: 85% 90%;
+  font-display: swap;
+  src: url("../assets/anek-bangla-latin-bold.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Baloo Da 2";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../assets/baloo-da-2-bengali-700.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/outfit-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --sky-top: #10151f;
+  --sky-mid: #141c2a;
+  --sky-low: #1a2335;
+  --sky-ground: #1e2840;
+  --stucco: #2b3d55;
+  --stucco-shade: #1f2d44;
+  --glass: #121a2c;
+  --mint: #9ee6c8;
+  --mint-dim: rgba(158, 230, 200, 0.22);
+  --neon: #3ef0ff;
+  --text-1: #eef3f8;
+  --text-2: #bccbd9;
+  --text-3: #a0b3c6;
+  --amber: #ffc46b;
+  --ink: #160f2c;
+  --neon-text: #eaffff;
+  --glass-hover: #13203a;
+  --glass-open: #172036;
+  --field: #1b2233;
+  --font-display: "Righteous", "Segoe UI", system-ui, sans-serif;
+  --font-bn-display: "Righteous", "Baloo Da 2", "Anek Bangla", "Noto Sans Bengali", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+html {
+  height: 100%;
+  background: var(--sky-top);
+}
+
+body {
+  margin: 0;
+  color: var(--text-1);
+  font-family: "Outfit", "Anek Bangla", "Noto Sans Bengali", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-low) 78%, var(--sky-ground) 100%) fixed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The first screen: wordmark, tagline, the three games, then a small foot with
+   the scroll cue and the disclaimer. On desktop it is exactly one screen. */
+.hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+}
+
+/* the same still film grain as the launcher */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url("https://banglavcweb.org/%23n")'/%3E%3C/svg%3E") repeat;
+  opacity: 0.09;
+}
+
+.home {
+  align-self: center;
+  width: min(1120px, 100% - 32px);
+  margin: 0 auto;
+  padding: 40px 0 24px;
+}
+
+/* The picture is drawn at 92% of its box so the top flourish has room (the picture is cropped
+   tight to the letters). Two dark shadows lift it off the page: a close one and a wide soft one. */
+.banner {
+  position: relative;
+  width: min(560px, 88vw);
+  aspect-ratio: var(--bvc-title-ratio);
+  margin: 0 auto;
+  background: var(--bvc-title) center / 92% 92% no-repeat;
+  filter:
+    drop-shadow(0 6px 12px rgba(5, 3, 16, 0.6))
+    drop-shadow(0 8px 28px rgba(5, 3, 16, 0.45));
+}
+
+/* Hover: the pink "ভাইস সিটি" and the orange "ওয়েব" each light up with a soft glow in their own
+   colour. A glow layer is the same picture as the banner (same size and position, so it
+   lines up exactly), cut to one word with clip-path; the glow is a drop-shadow of that cut.
+   The boxes are percentages of the banner box, measured on the 1040x321 picture drawn at 92%:
+   both words span 52.7% to 97% from the top; the split is in the gap between the words. */
+.banner-hit {
+  position: absolute;
+  z-index: 1;
+  top: 52.7%;
+  bottom: 3%;
+}
+.hit-vice { left: 11.5%; right: 36.2%; }
+.hit-web { left: 63.8%; right: 11.5%; }
+.banner-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.banner-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bvc-title) center / 92% 92% no-repeat;
+}
+.glow-vice {
+  filter: drop-shadow(0 0 5px rgba(255, 40, 160, 0.7)) drop-shadow(0 0 14px rgba(255, 40, 160, 0.4));
+}
+.glow-vice::before { clip-path: inset(52.7% 36.2% 3% 11.5%); }
+.glow-web {
+  filter: drop-shadow(0 0 5px rgba(255, 150, 50, 0.7)) drop-shadow(0 0 14px rgba(255, 150, 50, 0.4));
+}
+.glow-web::before { clip-path: inset(52.7% 11.5% 3% 63.8%); }
+@media (hover: hover) {
+  .hit-vice:hover ~ .glow-vice,
+  .hit-web:hover ~ .glow-web {
+    opacity: 1;
+  }
+}
+
+/* the tagline is a picture (bvc-title.css); the words stay in the page for screen readers */
+.tagline {
+  --tagline-h: 34px;
+  height: var(--tagline-h);
+  margin: 18px auto 36px;
+  aspect-ratio: var(--bvc-tagline-ratio);
+  background: var(--bvc-tagline) center / contain no-repeat;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* each project is a framed window on the stucco wall */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 22px;
+  border: 2px solid var(--mint-dim);
+  outline: 4px solid var(--stucco-shade);
+  background: var(--stucco);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+/* The cover art: a CSS background from covers.css (no image file, no "Save image"
+   menu), a portrait (4:5) box like a game box, the picture fills it (cover, centred),
+   framed like a window. Not selectable or draggable. */
+.project-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin: -24px -24px 6px;
+  border-bottom: 2px solid var(--mint-dim);
+  background: #000 center / cover no-repeat;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+  transition: filter 0.3s ease-out;
+}
+.cover-classic { background-image: var(--cover-classic); }
+.cover-extreme { background-image: var(--cover-extreme); }
+.cover-dhaka { background-image: var(--cover-dhaka); }
+/* not ready yet: the cover is only slightly muted, and shows in full on hover */
+.project.is-soon .project-cover { filter: saturate(0.85) brightness(0.88); }
+@media (hover: hover) {
+  .project.is-soon:hover .project-cover { filter: none; }
+}
+
+.project-name {
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.project-name:lang(bn) {
+  font-family: var(--font-bn-display);
+  font-size: clamp(1.28rem, 1.85vw, 1.56rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-text {
+  flex: 1;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* "1,240 plays": a badge in the top corner of a playable game's cover, where it
+   covers none of the title art. Shown only once the count is worth showing (home.js). */
+.cover-stat {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.65em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(12, 18, 32, 0.82);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cover-stat::before {
+  content: "";
+  border-block: 0.32em solid transparent;
+  border-left: 0.52em solid #fdc36d;
+}
+.cover-stat[hidden] {
+  display: none;
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--neon);
+  background: var(--glass);
+  color: var(--neon-text);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px var(--neon);
+  transition:
+    background 0.2s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.project-action svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* the playable card lifts toward you, its cover brightens, the neon sign
+   glows stronger and the arrow nudges out */
+.project.is-live:hover,
+.project.is-live:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--mint);
+  box-shadow: 0 16px 30px rgba(5, 3, 16, 0.5);
+}
+.project.is-live:hover .project-cover,
+.project.is-live:focus-visible .project-cover {
+  filter: brightness(1.08) saturate(1.08);
+}
+.project.is-live:hover .project-action,
+.project.is-live:focus-visible .project-action {
+  background: var(--glass-hover);
+  box-shadow: 0 0 18px rgba(62, 240, 255, 0.5), inset 0 0 10px rgba(62, 240, 255, 0.2);
+}
+.project.is-live:hover .project-action svg,
+.project.is-live:focus-visible .project-action svg {
+  transform: translate(3px, -3px);
+}
+.project.is-live:active {
+  transform: translateY(-2px);
+}
+.project.is-live:focus-visible {
+  outline: 3px solid var(--neon);
+  outline-offset: 3px;
+}
+
+/* Entrance, once on load: title, tagline, then the cards one by one, then the
+   footer. Uses the separate translate property so hover transforms still work.
+   The Play sign lights up after its card arrives. */
+@keyframes rise {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes neon-on {
+  from { border-color: #35566a; color: #6f8ea0; text-shadow: none; }
+  to { border-color: var(--neon); color: var(--neon-text); text-shadow: 0 0 6px var(--neon); }
+}
+.banner { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.tagline { animation: fade 0.8s ease-out 0.25s both; }
+.project { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.project:nth-child(1) { animation-delay: 0.3s; }
+.project:nth-child(2) { animation-delay: 0.42s; }
+.project:nth-child(3) { animation-delay: 0.54s; }
+.project.is-live .project-action { animation: neon-on 0.8s ease-out 0.9s backwards; }
+.hero-foot { animation: fade 0.8s ease-out 0.7s both; }
+@keyframes cue-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .project.is-live:hover,
+  .project.is-live:focus-visible,
+  .project.is-live:active {
+    transform: none;
+  }
+}
+
+/* The playable card: its Play sign runs the full width and stands taller */
+.project.is-live .project-action {
+  align-self: stretch;
+  justify-content: center;
+  min-height: 56px;
+  font-size: 1.35rem;
+}
+
+/* not ready yet: unlit, not a link. "Work in progress" is a status tag, not a
+   button: no frame, no fill, small lettering with a dim lamp before it. */
+.project.is-soon .project-name {
+  color: var(--text-3);
+}
+.project.is-soon .project-action {
+  min-height: 0;
+  padding: 0;
+  gap: 8px;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  text-shadow: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+}
+.project.is-soon .project-action::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  opacity: 0.55;
+}
+
+.hero-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 16px 16px;
+}
+.hero-foot .disclaimer {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+/* "The history, FAQ & more": a small neon-free sign that points down the page */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--mint);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+.scroll-cue svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  animation: cue-bob 1.8s ease-in-out 4;
+}
+.scroll-cue:hover {
+  color: var(--text-1);
+}
+.scroll-cue:focus-visible,
+.subnav a:focus-visible,
+.foot-links a:focus-visible,
+.doc-back:focus-visible,
+.doc-brand:focus-visible,
+.doc a:focus-visible {
+  outline: 3px solid var(--neon);
+  outline-offset: 3px;
+}
+
+.credits {
+  color: var(--text-3);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.credits p {
+  margin: 0;
+}
+/* the studio's name: same weight as the line, only brighter */
+.credits .credit-name {
+  color: var(--text-2);
+}
+.credits .disclaimer {
+  color: var(--text-3);
+  font-size: 0.72rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Desktop: everything (title, cards with covers, footer) fits one screen, no
+   scrolling. The title and the cover height follow the window height; the cover
+   keeps its card width and shows the whole picture on black (contain). */
+@media (min-width: 901px) and (min-height: 501px) {
+  .hero {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .home {
+    padding: 0.6vh 0 1.2vh;
+  }
+  :root {
+    /* title height and the space everything except the covers needs */
+    --banner-h: clamp(64px, calc(100vh - 760px), 230px);
+    --banner-h: clamp(64px, calc(100dvh - 760px), 230px);
+  }
+  .banner {
+    width: auto;
+    height: var(--banner-h);
+  }
+  .tagline {
+    --tagline-h: clamp(24px, 4.2vh, 38px);
+    margin: 1vh auto 4vh;
+  }
+  .project {
+    gap: clamp(6px, 1.1vh, 12px);
+    padding-top: clamp(14px, 2.2vh, 24px);
+    padding-bottom: clamp(14px, 2vh, 22px);
+  }
+  /* slightly portrait covers (14:15, the picture sits on black): cards a bit narrower
+     than a third of the page; the title takes whatever height is left so the footer
+     and the scroll cue stay on the first screen */
+  .projects {
+    --card-w: clamp(270px, 16vw, 310px);
+    grid-template-columns: repeat(3, var(--card-w));
+    justify-content: center;
+  }
+  .project-cover {
+    aspect-ratio: 14 / 15;
+    background-size: contain;
+    margin-top: calc(-1 * clamp(14px, 2.2vh, 24px));
+  }
+  .project-name {
+    font-size: clamp(1.15rem, 2.3vh, 1.45rem);
+  }
+  .hero-foot {
+    padding-bottom: 1vh;
+  }
+}
+
+/* Short desktop windows (a 1366x768 laptop browser is about 625px tall): the
+   title gives its height to the covers, so they stay recognisable. */
+@media (min-width: 901px) and (min-height: 501px) and (max-height: 760px) {
+  :root {
+    --banner-h: clamp(56px, 11vh, 96px);
+  }
+  .scroll-cue {
+    min-height: 36px;
+  }
+  .tagline {
+    margin: 0.6vh auto 3vh;
+  }
+  .project-text {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  /* the cover takes what the window leaves after the words and the Play sign,
+     so the whole card stays on the first screen */
+  .project-cover {
+    aspect-ratio: auto;
+    height: clamp(150px, calc(100vh - 470px), 300px);
+    height: clamp(150px, calc(100dvh - 470px), 300px);
+  }
+}
+
+.swipe-nav {
+  display: none;
+}
+
+/* Tablets: the three games stay side by side, a little tighter */
+@media (min-width: 701px) and (max-width: 900px) and (min-height: 501px) {
+  .projects {
+    gap: 16px;
+  }
+  .project {
+    padding: 16px 16px 18px;
+  }
+  .project-cover {
+    margin: -16px -16px 4px;
+    background-size: contain;
+  }
+  .project-name {
+    font-size: 1.15rem;
+  }
+  .project-text {
+    font-size: 0.86rem;
+  }
+}
+
+/* Phones, upright or on their side: the first screen is exactly one screen, and
+   the games sit in a row that is swiped sideways. The neighbouring card peeks in
+   at the edge, and the dots and arrows below say there is more. */
+@media (max-width: 700px), (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    padding-top: env(safe-area-inset-top);
+  }
+  .home {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 0 0;
+  }
+  .banner {
+    flex: none;
+    width: auto;
+    max-width: 90vw;
+    height: clamp(64px, 14vh, 140px);
+    height: clamp(64px, 14svh, 140px);
+  }
+  .tagline {
+    --tagline-h: 28px;
+    margin: 6px auto 10px;
+  }
+  .projects {
+    --card-w: min(80vw, 420px);
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    min-height: 0;
+    padding: 6px calc((100% - var(--card-w)) / 2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .projects::-webkit-scrollbar {
+    display: none;
+  }
+  .project {
+    flex: 0 0 var(--card-w);
+    box-sizing: border-box;
+    gap: 8px;
+    min-height: 0;
+    padding: 14px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .project.is-live:hover,
+  .project.is-live:focus-visible {
+    transform: none;
+  }
+  .project.is-live:active {
+    transform: scale(0.985);
+  }
+  .project.is-live:focus-visible {
+    outline-offset: -3px;
+  }
+  .project.is-live:hover .project-cover,
+  .project.is-live:focus-visible .project-cover {
+    transform: none;
+  }
+  /* the whole picture, in whatever height the screen leaves for it */
+  .project-cover {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-height: 0;
+    margin: -14px -14px 4px;
+    background-size: contain;
+  }
+  .project-name {
+    font-size: 1.25rem;
+    text-align: center;
+  }
+  .project-name:lang(bn) {
+    font-size: clamp(1.22rem, 4.5vw, 1.42rem);
+  }
+  .project-text {
+    display: -webkit-box;
+    flex: none;
+    overflow: hidden;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: center;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+  .project.is-live .project-action {
+    min-height: 48px;
+    font-size: 1.15rem;
+  }
+  .project.is-soon .project-action {
+    align-self: center;
+    justify-content: center;
+    min-height: 48px;
+  }
+  .swipe-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 16px 0;
+  }
+  .swipe-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 170px;
+  }
+  .swipe-dots {
+    display: flex;
+    gap: 8px;
+  }
+  .swipe-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--mint-dim);
+    transition: width 0.25s ease-out, background 0.25s ease-out;
+  }
+  .swipe-dots span.is-on {
+    width: 22px;
+    background: var(--neon);
+  }
+  .swipe-hint {
+    color: var(--text-2);
+    font-size: 0.76rem;
+  }
+  .swipe-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--mint-dim);
+    background: var(--glass);
+    color: var(--mint);
+    cursor: pointer;
+  }
+  .swipe-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .swipe-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: square;
+  }
+  .swipe-btn.is-next:not(:disabled) svg {
+    animation: cue-side 1.6s ease-in-out 4;
+  }
+  .hero-foot {
+    gap: 0;
+    padding: 0 16px max(10px, env(safe-area-inset-bottom));
+  }
+  .hero-foot .disclaimer {
+    font-size: 0.66rem;
+    line-height: 1.4;
+  }
+}
+
+@keyframes cue-side {
+  0%, 100% { translate: -2px 0; }
+  50% { translate: 3px 0; }
+}
+
+/* most upright phones: the description gives some room to the cover */
+@media (max-width: 700px) and (max-height: 780px) {
+  .project-text {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .banner {
+    height: clamp(60px, 12vh, 100px);
+    height: clamp(60px, 12svh, 100px);
+  }
+  .project-name {
+    font-size: 1.12rem;
+  }
+  .hero-foot .scroll-cue {
+    min-height: 36px;
+  }
+}
+
+/* short upright phones */
+@media (max-width: 700px) and (max-height: 640px) {
+  .project-text {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .tagline {
+    margin: 2px 16px 4px;
+    font-size: 0.95rem;
+  }
+  .swipe-hint {
+    display: none;
+  }
+}
+
+/* phones on their side: cover on the left, words and Play on the right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: 320px;
+  }
+  .home {
+    padding-top: 6px;
+  }
+  .banner {
+    height: clamp(40px, 13vh, 64px);
+  }
+  .tagline {
+    display: none;
+  }
+  .projects {
+    --card-w: min(74vw, 600px);
+    margin-top: 4px;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 46% minmax(0, 1fr);
+    grid-template-rows: 1fr auto max-content auto 1fr;
+    column-gap: 14px;
+    row-gap: 6px;
+  }
+  .project-cover {
+    grid-area: 1 / 1 / -1 / 2;
+    height: calc(100% + 28px);
+    margin: -14px 0 -14px -14px;
+    border-right: 2px solid var(--mint-dim);
+    border-bottom: 0;
+  }
+  .project-name { grid-area: 2 / 2; }
+  .project-text { grid-area: 3 / 2; font-size: 0.8rem; line-height: 1.4; -webkit-line-clamp: 4; line-clamp: 4; }
+  .project .project-action,
+  .project.is-live .project-action { grid-area: 4 / 2; min-height: 44px; }
+  .swipe-nav {
+    padding-top: 0;
+  }
+  .swipe-hint {
+    display: none;
+  }
+  .hero-foot {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 12px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+  .scroll-cue {
+    min-height: 32px;
+  }
+}
+
+/* Leaving for a game or a legal page: the page fades out (is-leaving is set by home.js),
+   and the next page fades in with its own entrance. Cards also zoom their cover a touch on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero,
+  main,
+  .site-foot,
+  .subnav {
+    transition: opacity 0.28s ease-in;
+  }
+  html.is-leaving .hero,
+  html.is-leaving main,
+  html.is-leaving .site-foot,
+  html.is-leaving .subnav {
+    opacity: 0;
+  }
+  .project-cover {
+    transition: filter 0.3s ease-out, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .project.is-live:hover .project-cover,
+  .project.is-live:focus-visible .project-cover {
+    transform: scale(1.04);
+  }
+}
