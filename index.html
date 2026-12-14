@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Bangla VC Web</title>
+    <meta name="description" content="Play Bangla VC Classic (Part 2 by Samabi Games &amp; Maruf Mostafa), VC Extreme and Dhaka VC online in your browser with no download: Bangla dubbing, skins, saves, and MP3 radio.">
+    <link rel="canonical" href="https://banglavcweb.org/">
+    <link rel="icon" href="./assets/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#10151f">
+    <!-- the page may be found, but its pictures (covers, wordmark) are kept out of image search -->
+    <meta name="robots" content="noimageindex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bangla VC">
+    <meta property="og:url" content="https://banglavcweb.org/">
+    <meta property="og:title" content="Bangla VC - Fan-Made Bangla Mods in Your Browser">
+    <meta property="og:description" content="Bangla VC Classic, VC Extreme and Dhaka VC are playable online in your browser with no download: Bangla voice-overs, custom skins, saves, and Bangla MP3 radio.">
+    <meta property="og:image" content="https://banglavcweb.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://banglavcweb.org/og-image.jpg">
+    <meta name="twitter:title" content="Bangla VC - Fan-Made Bangla Mods in Your Browser">
+    <meta name="twitter:description" content="Play Bangla VC Classic, VC Extreme and Dhaka VC online in your browser with no download: Bangla dubbing, skins, saves, and MP3 radio.">
+    <link rel="preload" href="./assets/righteous-400-latin.woff2" as="font" type="font/woff2">
+    <link rel="stylesheet" href="./css/bvc-title.css">
+    <!-- the menu bar logo; that bar is hidden at 640px and under, so phones load this file last and never wait for it -->
+    <link rel="stylesheet" href="./css/brand.css" media="(min-width: 640.02px)">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/sections.css">
+    <script src="./js/home.js" defer=""></script>
+    <script src="./js/contact.js" defer=""></script>
+  </head>
+  <body>
+    <!-- First screen: the wordmark and the three games. Fits one desktop screen, no scrolling. -->
+    <header class="hero" id="top">
+      <div class="home">
+        <!-- the banner: the mod's Bengali title wordmark until a banner image is supplied -->
+        <h1 class="banner">
+          <span class="visually-hidden" lang="bn">বাংলা ভাইস সিটি</span>
+          <!-- hover zones over the two coloured words and the glow layers they light (home.css) -->
+          <span class="banner-hit hit-vice" aria-hidden="true"></span>
+          <span class="banner-hit hit-web" aria-hidden="true"></span>
+          <span class="banner-glow glow-vice" aria-hidden="true"></span>
+          <span class="banner-glow glow-web" aria-hidden="true"></span>
+        </h1>
+        <p class="tagline" lang="bn">
+          <span class="visually-hidden">বাংলা Mod, এখন ব্রাউজারে</span>
+        </p>
+        <section class="projects" aria-label="Projects">
+          <a class="project is-live" href="https://classic.banglavcweb.org/" aria-labelledby="card-classic-name card-classic-play" aria-describedby="card-classic-text card-classic-plays" data-game="classic">
+            <span class="project-cover cover-classic">
+              <!-- filled by home.js from /api/summary; stays hidden below 10 plays -->
+              <span class="cover-stat" id="card-classic-plays" data-plays="classic" hidden=""></span>
+            </span>
+            <span class="project-name" id="card-classic-name" lang="bn">বাংলা ভাইস সিটি</span>
+            <span class="project-text" id="card-classic-text">The original Bangla mod by Samabi Games, with Bangla dubbing, 12 skins, local vehicles, and Bangla MP3 radio.</span>
+            <span class="project-action">
+              <span id="card-classic-play">Play</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </span>
+          </a>
+          <a class="project is-live" href="https://extreme.banglavcweb.org/" aria-labelledby="card-extreme-name card-extreme-play" aria-describedby="card-extreme-text card-extreme-plays" data-game="extreme">
+            <span class="project-cover cover-extreme">
+              <!-- filled by home.js from /api/summary; stays hidden below 10 plays -->
+              <span class="cover-stat" id="card-extreme-plays" data-plays="extreme" hidden=""></span>
+            </span>
+            <span class="project-name" id="card-extreme-name" lang="bn">ভাইস সিটি এক্সট্রিম</span>
+            <span class="project-text" id="card-extreme-text">The community repack by Omar Faruk, with 39 skins, skyscrapers on Omar Island, extra missions, and Bangla MP3 radio.</span>
+            <span class="project-action">
+              <span id="card-extreme-play">Play</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </span>
+          </a>
+          <a class="project is-live" href="https://dhaka.banglavcweb.org/" aria-labelledby="card-dhaka-name card-dhaka-play" aria-describedby="card-dhaka-text card-dhaka-plays" data-game="dhaka">
+            <span class="project-cover cover-dhaka">
+              <!-- filled by home.js from /api/summary; stays hidden below 10 plays -->
+              <span class="cover-stat" id="card-dhaka-plays" data-plays="dhaka" hidden=""></span>
+            </span>
+            <span class="project-name" id="card-dhaka-name" lang="bn">ঢাকা ভাইস সিটি</span>
+            <span class="project-text" id="card-dhaka-text">
+              SL Computers Presents Dhaka VC (Part 1) by S.S.M. Sumon, with 58 skins, 39 custom vehicles, a Docks skyway, and the original MPH speedometer.
+            </span>
+            <span class="project-action">
+              <span id="card-dhaka-play">Play</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </span>
+          </a>
+        </section>
+        <!-- phones only (home.css): shows that more games sit to the side; wired up by home.js -->
+        <div class="swipe-nav">
+          <button type="button" class="swipe-btn" data-swipe="-1" aria-label="Previous game" disabled="">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7"></path>
+            </svg>
+          </button>
+          <div class="swipe-info">
+            <div class="swipe-dots" aria-hidden="true">
+              <span class="is-on"></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="swipe-hint">Swipe for more games</span>
+          </div>
+          <button type="button" class="swipe-btn is-next" data-swipe="1" aria-label="Next game">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#about">
+          <span>More about the project</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 9l7 7 7-7"></path>
+          </svg>
+        </a>
+        <p class="disclaimer" lang="en">
+          Unofficial fan project. Not affiliated with or endorsed by the original mod creators, Rockstar Games or Take-Two Interactive.
+        </p>
+      </div>
+    </header>
+    <!-- Sticks to the top once you scroll past the first screen. -->
+    <nav class="subnav" aria-label="Sections">
+      <div class="subnav-in">
+        <a class="subnav-brand" href="#top" aria-label="Bangla VC Web, back to the top"></a>
+        <div class="subnav-links">
+          <ul>
+            <li>
+              <a href="#about">About</a>
+            </li>
+            <li>
+              <a href="#history">History</a>
+            </li>
+            <li>
+              <a href="#why">Browser edition</a>
+            </li>
+            <li>
+              <a href="#community">Community</a>
+            </li>
+            <li>
+              <a href="#contact">Contact</a>
+            </li>
+            <li>
+              <a href="#faq">FAQ</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <!-- About -->
+      <section class="section" id="about" aria-labelledby="about-h">
+        <div class="about-grid">
+          <div class="reveal">
+            <p class="kicker">The project</p>
+            <h2 id="about-h">
+              About
+              <span class="bn-name" lang="bn">বাংলা ভাইস সিটি ওয়েব</span>
+            </h2>
+            <div class="prose">
+              <p>
+                <span class="bn-name" lang="bn">বাংলা ভাইস সিটি ওয়েব</span>
+                (
+                <strong>banglavcweb.org</strong>
+                ) is an unofficial fan preservation project that lets you play classic Bengali-language mods online in your browser. Old games often need tweaks to run on today's computers, and those steps are a hassle when you just want to play. Here you open a link and play, on desktop or mobile.
+              </p>
+              <p>Three community editions are playable now.</p>
+            </div>
+            <ul class="editions">
+              <li class="edition is-live">
+                <span class="edition-lamp" aria-hidden="true"></span>
+                <span>
+                  <strong>Bangla VC Classic</strong>
+                  <em class="edition-state">Live</em>
+                  <span class="edition-text" lang="bn">বাংলা ভাইস সিটি</span>
+                </span>
+              </li>
+              <li class="edition is-live">
+                <span class="edition-lamp" aria-hidden="true"></span>
+                <span>
+                  <strong>VC Extreme</strong>
+                  <em class="edition-state">Live</em>
+                  <span class="edition-text" lang="bn">ভাইস সিটি এক্সট্রিম</span>
+                </span>
+              </li>
+              <li class="edition is-live">
+                <span class="edition-lamp" aria-hidden="true"></span>
+                <span>
+                  <strong>Dhaka VC</strong>
+                  <em class="edition-state">Live</em>
+                  <span class="edition-text" lang="bn">ঢাকা ভাইস সিটি</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <ul class="facts" aria-label="All live editions combined, at a glance">
+              <li>
+                <b>109</b>
+                <span>custom player skins (12 Classic + 39 Extreme + 58 Dhaka)</span>
+              </li>
+              <li>
+                <b>111</b>
+                <span>missions in Classic and Extreme, 14 added</span>
+              </li>
+              <li>
+                <b>11</b>
+                <span>new buyable properties with save points</span>
+              </li>
+              <li>
+                <b>83</b>
+                <span>custom vehicles with tuned handling (44 Classic + 39 Dhaka)</span>
+              </li>
+              <li>
+                <b>7</b>
+                <span>custom weapon models (Classic)</span>
+              </li>
+              <li>
+                <b>26</b>
+                <span>reskinned city buildings and billboards (Classic)</span>
+              </li>
+              <li>
+                <b>3</b>
+                <span>new skyscrapers (1 Classic + 2 Extreme)</span>
+              </li>
+              <li>
+                <b>669</b>
+                <span>Bangla dubbed voice clips (Classic), 636 in Extreme</span>
+              </li>
+              <li>
+                <b>27</b>
+                <span>Bangla radio mixes, 9 stations per edition</span>
+              </li>
+              <li>
+                <b>2</b>
+                <span>helicopters to buy at the new Helicopter Dealership</span>
+              </li>
+            </ul>
+            <p class="facts-note">Totals for the three live editions.</p>
+          </div>
+        </div>
+      </section>
+      <!-- History -->
+      <section class="section" id="history" aria-labelledby="history-h">
+        <div class="split">
+          <div class="split-head">
+            <p class="kicker">History</p>
+            <h2 id="history-h">
+              The History of
+              <span class="bn-name" lang="bn">বাংলা ভাইস সিটি</span>
+            </h2>
+            <p class="lead">From a school project in 2004 to a link you can open on your phone.</p>
+          </div>
+          <ol class="timeline">
+            <li class="reveal">
+              <span class="when">2004</span>
+              <h3>A school project, six months of dubbing</h3>
+              <p>
+                Long before local game localization was common in South Asia, a school student named
+                <strong>Maruf Mostafa</strong>
+                and about ten friends spent roughly six months dubbing a 2002 open-world action game into Bengali. They worked from local cybercafes, since home internet was rare, and turned fast American slang into natural, funny Bangla in local dialects, toning down harsh language to suit local culture.
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="when">CDs and word of mouth</span>
+              <h3>The first game that spoke their language</h3>
+              <p>
+                Licensing commercial tracks was impossible at the time, so the soundtrack was replaced with Bangla songs from Bangladesh and West Bengal. The mod spread on CDs and by word of mouth across Bangladesh and Kolkata, and for many players it was the first time a major 3D game spoke their language.
+              </p>
+            </li>
+            <li class="reveal">
+              <span class="when">
+                Late 2000
+                <span class="tn">s</span>
+                and 2010
+                <span class="tn">s</span>
+              </span>
+              <h3>The community builds on it</h3>
+              <p>
+                The community then built new repacks on those original 2004 voice lines.
+                <strong>Bangla VC Part 2 (Samabi Games)</strong>
+                ,
+                <strong>VC Extreme</strong>
+                and
+                <strong>Dhaka VC</strong>
+                became staples of neighborhood cybercafes, adding Bengali HUD text, custom Bangladeshi and real-world vehicles, local outfits, more property missions and Bangla radio stations.
+              </p>
+            </li>
+            <li class="reveal is-now">
+              <span class="when">Today</span>
+              <h3>Back, in a browser tab</h3>
+              <p>
+                Bangla VC Classic, VC Extreme and Dhaka VC now run online in your browser, so you can play them without old discs or an old PC.
+              </p>
+              <!-- all games together, filled and refreshed by home.js from /api/summary -->
+              <!-- the number counts up when scrolled into view; screen readers get the final text only -->
+              <div class="total-plays" data-total-plays="" hidden="">
+                <b class="total-plays-num" data-count="" aria-hidden="true">0</b>
+                <span class="total-plays-label" aria-hidden="true">plays since it came to the web</span>
+                <span class="visually-hidden" data-count-text=""></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- Why the browser edition -->
+      <section class="section" id="why" aria-labelledby="why-h">
+        <div class="why-intro reveal">
+          <p class="kicker">The browser edition</p>
+          <h2 id="why-h">Why We Built the Browser Edition</h2>
+          <div class="prose">
+            <p>
+              For a lot of us, the mod brings back good memories: hearing Bangla dialogue in a 3D game for the first time, playing together on a friend's PC after school, or staying home on a rainy day with no school, playing with a plate of khichuri sometimes. And of course, remembering cheat codes and typing them in fast to save a car from blowing up or stop a police chase (which is how many of us learned to type quickly).
+            </p>
+            <p>
+              Getting the game to work was not always easy, though. You saved up your money, bought a CD from the local shop, waited for it to install, and still sometimes got an error or a black screen. Today it is even harder: the old CDs are gone, and running a 2002 game on Windows 10 or 11 usually means fixing sound, mouse, or compatibility problems first.
+            </p>
+            <p>
+              The original creators put a lot of work into every voice line, skin, song, and mission in these mods. We built the
+              <strong>Browser Edition</strong>
+              so people can still enjoy their work without fighting old setup problems.
+            </p>
+          </div>
+        </div>
+        <ul class="bento">
+          <li class="tile reveal">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"></path>
+              </svg>
+            </span>
+            <h3>Keeping the mods alive</h3>
+            <p>These mods stay playable on modern devices, even as Windows updates break old games.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 3 5 14h6l-1 7 9-12h-6z"></path>
+              </svg>
+            </span>
+            <h3>No setup</h3>
+            <p>Everything is on one page. There is nothing to set up: just open the link and press Play.</p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="14" height="10"></rect>
+                <path d="M6 18h6M9 14v4"></path>
+                <rect x="18" y="8" width="4" height="10"></rect>
+              </svg>
+            </span>
+            <h3>Play on any device</h3>
+            <p>
+              Works on a desktop, laptop, or phone, with keyboard and mouse, a controller, or
+              <strong>Native Mobile touch controls</strong>
+              (plus an optional PS2 Emulator layout in Settings).
+            </p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 18V5l11-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="17" cy="16" r="3"></circle>
+              </svg>
+            </span>
+            <h3>Same classic experience</h3>
+            <p>
+              You still get the Bengali menus, custom skins, in-game saves, intro and exit screens, and Bangla MP3 radio (plus your own MP3 songs).
+            </p>
+          </li>
+          <li class="tile reveal">
+            <span class="tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12"></rect>
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+              </svg>
+            </span>
+            <h3>Made for these mods</h3>
+            <p>
+              These mod packs have custom files, extra map zones, and custom radio tracks that the normal web version of
+              <code class="engine-badge" aria-hidden="true">
+                <canvas class="engine-canvas"></canvas>
+              </code>
+              cannot run by itself. Our engine fixes handle all of that for you, and your saves stay in your browser.
+            </p>
+          </li>
+        </ul>
+      </section>
+      <!-- Community: a plain link, no Discord or Telegram widget (no third-party frame or request until clicked) -->
+      <section class="section" id="community" aria-labelledby="community-h">
+        <div class="split reveal">
+          <div class="split-head">
+            <p class="kicker">Community</p>
+            <h2 id="community-h">Join the Community</h2>
+          </div>
+          <div class="prose">
+            <p>
+              Share clips and screenshots, report bugs, suggest ideas, or just talk about the old days with other players on our Discord server. Follow our Telegram channel for news and updates.
+            </p>
+            <div class="social-links">
+              <a class="social-join" href="https://discord.gg/pAqaWZ6S6X" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+                </svg>
+                <span>Join us on Discord</span>
+              </a>
+              <a class="social-join" href="https://t.me/banglavcweb" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path>
+                </svg>
+                <span>Follow us on Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Contact -->
+      <section class="section" id="contact" aria-labelledby="contact-h">
+        <div class="split reveal">
+          <div class="split-head">
+            <p class="kicker">Contact</p>
+            <h2 id="contact-h">Write to Us</h2>
+          </div>
+          <div class="prose">
+            <div class="contact-mails">
+              <p>
+                General messages and bug reports:
+                <a>contact@banglavcweb.org</a>
+              </p>
+              <p>
+                Content removal and rights requests:
+                <a>legal@banglavcweb.org</a>
+              </p>
+            </div>
+            <form id="contact-form" class="contact-form" hidden="">
+              <label>
+                <span>Topic</span>
+                <select name="topic">
+                  <option value="general">General message</option>
+                  <option value="bug">Bug report</option>
+                  <option value="removal">Removal request</option>
+                </select>
+              </label>
+              <label>
+                <span>Your name</span>
+                <input name="name" required="" maxlength="100" autocomplete="name">
+              </label>
+              <label>
+                <span>Your email</span>
+                <input name="email" type="email" required="" maxlength="200" autocomplete="email">
+              </label>
+              <div class="bug-fields" hidden="">
+                <label>
+                  <span>Which one (optional)</span>
+                  <select name="game">
+                    <option value="">-</option>
+                    <option value="classic">Bangla VC Classic</option>
+                    <option value="extreme">VC Extreme</option>
+                    <option value="dhaka">Dhaka VC</option>
+                    <option value="site">Website</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Device and browser (optional)</span>
+                  <input name="device" maxlength="200">
+                </label>
+              </div>
+              <label>
+                <span>Message</span>
+                <textarea name="message" required="" minlength="10" maxlength="5000" rows="6"></textarea>
+              </label>
+              <div class="trap" aria-hidden="true">
+                <label>
+                  Website
+                  <input name="website" tabindex="-1" autocomplete="off">
+                </label>
+              </div>
+              <div class="captcha"></div>
+              <button type="submit">Send message</button>
+              <div class="form-status" role="status">
+                <p data-state="sending" hidden="">Sending…</p>
+                <p data-state="sent" hidden="">Your message has been sent.</p>
+                <p data-state="invalid" hidden="">Please check the fields. The message needs at least 10 characters.</p>
+                <p data-state="captcha" hidden="">The bot check did not finish. Wait a moment and try again, or email us.</p>
+                <p data-state="limit" hidden="">Too many messages for now. Try again later, or email us.</p>
+                <p data-state="failed" hidden="">Your message was not sent. Your text is still here; try again, or email us.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-h">
+        <div class="split">
+          <div class="split-head">
+            <p class="kicker">Questions</p>
+            <h2 id="faq-h">Frequently Asked Questions</h2>
+            <p class="lead">Short answers about getting started, saves, devices and what this project is.</p>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Do I need to install anything?</summary>
+              <div class="answer">
+                <p>
+                  No. Open the game page and press
+                  <strong>Play</strong>
+                  . The first visit uses about
+                  <strong>100 MB</strong>
+                  of data for Bangla VC Classic,
+                  <strong>106 MB</strong>
+                  for VC Extreme and
+                  <strong>197 MB</strong>
+                  for Dhaka VC to get ready, and more as you explore. Your browser keeps a cache, so later visits start in seconds.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Where are my saved games kept?</summary>
+              <div class="answer">
+                <p>
+                  Your saves, equipped skin, MP3 playlist and settings are stored in your browser (IndexedDB and Cache Storage), separately for each game (
+                  <code>classic.banglavcweb.org</code>
+                  ,
+                  <code>extreme.banglavcweb.org</code>
+                  and
+                  <code>dhaka.banglavcweb.org</code>
+                  ). Nothing is uploaded to a server. You can also
+                  <strong>Export</strong>
+                  and
+                  <strong>Import</strong>
+                  standard
+                  <code>.b</code>
+                  save files from the
+                  <strong>Saves</strong>
+                  tab at any time.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Why did clearing my browser data erase my saves?</summary>
+              <div class="answer">
+                <p>
+                  Saves live in your browser's local storage, so clearing site data or switching browsers or devices starts you fresh. Use
+                  <strong>Export</strong>
+                  in the
+                  <strong>Saves</strong>
+                  tab to back up your
+                  <code>.b</code>
+                  files.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can I play on a phone or with a controller?</summary>
+              <div class="answer">
+                <p>
+                  Yes. Desktop supports keyboard and mouse, and the
+                  <strong>Controller</strong>
+                  tab lets you pair a physical gamepad. On phones and tablets,
+                  <strong>Native Mobile touch controls</strong>
+                  are enabled by default in landscape mode across all editions (floating analog stick, context-aware on-foot and vehicle buttons, touch-friendly auto-aim, tap radar for map, and direct-touch menus). If you prefer the classic virtual gamepad, switch to
+                  <strong>PS2 Emulator</strong>
+                  in
+                  <strong>Settings &gt; Mobile Controls &gt; Touch layout</strong>
+                  . On mobile data or Data Saver, the launcher asks before using your data.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Why do I see a black screen or low FPS?</summary>
+              <div class="answer">
+                <p>
+                  Make sure
+                  <strong>Hardware Acceleration</strong>
+                  (GPU acceleration) is on in your browser settings. On an older PC or a phone that gets warm, open the
+                  <strong>Settings</strong>
+                  tab in the launcher and turn on
+                  <strong>Performance boost</strong>
+                  or set an
+                  <strong>FPS limit</strong>
+                  (such as
+                  <code>30</code>
+                  or
+                  <code>60</code>
+                  ).
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can I add my own MP3 songs or skins?</summary>
+              <div class="answer">
+                <p>
+                  Yes. In the launcher before pressing Play, use the
+                  <strong>MP3 Player</strong>
+                  tab to load your own audio tracks into the in-game radio, and the
+                  <strong>Skins</strong>
+                  tab to pick a bundled outfit (12 in Classic, 39 in VC Extreme, 58 in Dhaka VC) or import a custom skin.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Is this affiliated with the original mod creators or Rockstar?</summary>
+              <div class="answer">
+                <p>
+                  No. This is an independent, unofficial fan project, not affiliated with or endorsed by the original mod creators, Rockstar Games or Take-Two Interactive. Bugs or quirks from the original game or mod pack are outside our control, and the original mod creators and Rockstar Games are not responsible for issues specific to the web port.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot" lang="en">
+      <a class="back-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 15l7-7 7 7"></path>
+        </svg>
+      </a>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a>contact@banglavcweb.org</a>
+      </nav>
+      <div class="credits">
+        <p>
+          A game preservation project by
+          <span class="credit-name">RzXLab</span>
+        </p>
+      </div>
+    </footer>
+    <!-- last on purpose: the cover pictures (embedded, about 170 KB) load after the page text can show -->
+    <link rel="stylesheet" href="./css/covers.css">
+  </body>
+</html>
